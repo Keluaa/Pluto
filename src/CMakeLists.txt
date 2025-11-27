@@ -100,6 +100,16 @@ set_target_properties(pluto_lib PROPERTIES
     CXX_VISIBILITY_PRESET hidden     # -fvisibility=hidden
 )
 
+add_library(pluto_lib.so SHARED ${PLUTO_LIB_HEADERS} ${PLUTO_LIB_SOURCES})
+target_link_libraries(pluto_lib.so PRIVATE m soup)
+target_include_directories(pluto_lib.so PRIVATE "vendor/Soup/soup")
+target_compile_definitions(pluto_lib.so PRIVATE ${_PLUTO_OPTIONS})
+set_target_properties(pluto_lib.so PROPERTIES
+    INTERPROCEDURAL_OPTIMIZATION ON  # -flto
+    POSITION_INDEPENDENT_CODE ON     # -fPIC
+    CXX_VISIBILITY_PRESET hidden     # -fvisibility=hidden
+)
+
 add_executable(pluto lua.cpp)
 target_link_libraries(pluto PRIVATE pluto_lib)
 target_compile_definitions(pluto PRIVATE ${_PLUTO_OPTIONS})
